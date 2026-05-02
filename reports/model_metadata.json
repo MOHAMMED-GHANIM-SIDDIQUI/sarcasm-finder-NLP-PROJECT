@@ -1,0 +1,20 @@
+{
+  "model": "LogisticRegression",
+  "features": [
+    "word TF-IDF unigrams/bigrams",
+    "character TF-IDF 3-5 grams"
+  ],
+  "class_weight": null,
+  "sarcasm_probability_threshold": 0.55,
+  "pipeline_path": "C:\\Users\\ghani\\OneDrive\\Documents\\New project 4\\sarcasm-finder-NLP-PROJECT-improved\\models\\sarcasm_pipeline.joblib",
+  "confusion_matrix": [
+    [
+      520,
+      0
+    ],
+    [
+      170,
+      4
+    ]
+  ]
+}
