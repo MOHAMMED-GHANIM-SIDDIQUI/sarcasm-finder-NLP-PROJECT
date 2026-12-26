@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MOHAMMED-GHANIM-SIDDIQUI/MOHAMMED-GHANIM-SIDDIQUI/main/assets/sarcasm-dark.svg"><img src="https://raw.githubusercontent.com/MOHAMMED-GHANIM-SIDDIQUI/MOHAMMED-GHANIM-SIDDIQUI/main/assets/sarcasm-light.svg" width="100%" alt="Sarcasm detector"></picture>
+
 # AI Sarcasm Detector
 
 > Understand tone beyond words with an AI-powered NLP app for detecting sarcasm in text and documents.
