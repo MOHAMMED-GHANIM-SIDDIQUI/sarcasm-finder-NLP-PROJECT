@@ -407,11 +407,11 @@ def render_sidebar() -> None:
         """
         <div class="sidebar-card">
             <h4>📘 About</h4>
-            <p>AI-powered tone analysis for detecting sarcasm, irony, and conversational intent.</p>
+            <p>Checks whether a piece of text is sarcastic.</p>
         </div>
         <div class="sidebar-card">
             <h4>⚙️ Features</h4>
-            <p>Transformer inference, fallback scoring, confidence visualization, and document analysis.</p>
+            <p>Transformer model with a simpler backup, a confidence score and document upload.</p>
         </div>
         <div class="sidebar-card">
             <h4>📄 Supported Formats</h4>
@@ -427,9 +427,9 @@ def render_header() -> None:
     st.markdown(
         """
         <section class="hero">
-            <div class="hero-kicker">Premium NLP Tone Intelligence</div>
+            <div class="hero-kicker">Text classification</div>
             <h1 class="hero-title">🧠 AI Sarcasm Detector</h1>
-            <p class="hero-tagline">Understand tone beyond words</p>
+            <p class="hero-tagline">Checks whether a sentence is sarcastic</p>
         </section>
         """,
         unsafe_allow_html=True,
@@ -513,7 +513,7 @@ def render_result(result, source: str) -> None:
     st.markdown(
         f"""
         <div class="result-card {result_class}">
-            <div class="result-eyebrow">🧠 AI Result from {html.escape(source)}</div>
+            <div class="result-eyebrow">Result from {html.escape(source)}</div>
             <div class="result-label {result_class}">{html.escape(label)}</div>
             <div class="section-subtitle">{html.escape(status)}</div>
             <div class="confidence-track">
@@ -544,7 +544,7 @@ def render_model_details(result) -> None:
             <div class="confidence-track">
                 <div class="confidence-fill" style="width: {probability_percent:.1f}%;"></div>
             </div>
-            <span>Borderline scores are handled carefully instead of forcing a weak label.</span>
+            <span>Scores close to the middle are shown as uncertain.</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -553,7 +553,7 @@ def render_model_details(result) -> None:
 
 def render_footer() -> None:
     st.markdown(
-        '<div class="footer">AI Sarcasm Detection • Built with NLP Intelligence</div>',
+        '<div class="footer">AI Sarcasm Detector by Mohammed Ghanim Siddiqui</div>',
         unsafe_allow_html=True,
     )
 
@@ -585,7 +585,7 @@ def main() -> None:
         """
         <div class="glass-card">
             <div class="section-title">Provide Text for Analysis</div>
-            <p class="section-subtitle">Enter conversational text or upload a document to analyze tone with AI.</p>
+            <p class="section-subtitle">Enter some text or upload a document.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -607,13 +607,13 @@ def main() -> None:
 
             sample_col, helper_col = st.columns([1, 2])
             with sample_col:
-                if st.button("✨ Try Sample Text", use_container_width=True):
+                if st.button("Use a sample", use_container_width=True):
                     st.session_state.sample_text = (
                         "Oh great, another meeting that could have been an email."
                     )
             with helper_col:
                 st.markdown(
-                    '<p class="helper-text">Enter natural conversational text for best results.</p>',
+                    '<p class="helper-text">Works best with full sentences.</p>',
                     unsafe_allow_html=True,
                 )
 
@@ -654,7 +654,7 @@ def main() -> None:
                 )
 
     detect_clicked = st.button(
-        "✨ Analyze Tone",
+        "Check the text",
         type="primary",
         use_container_width=True,
     )
